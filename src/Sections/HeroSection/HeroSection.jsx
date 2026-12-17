@@ -1,66 +1,34 @@
-import { useContext } from "react";
-import MyPhoto from "../../../src/assets/images/my-profile.jpeg";
-import { ThemeContext } from "../../context/ThemeContext";
-import { Link } from "react-scroll";
+import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react'
+import { FaGithub, FaReact } from 'react-icons/fa'
+import { SiTypescript, SiRedux } from 'react-icons/si'
+import { RiTailwindCssFill } from 'react-icons/ri'
+import portrait from '../../assets/images/raza26.png'
+import { github } from '../../data/projects'
 
 export default function HeroSection() {
-  const { theme } = useContext(ThemeContext);
-
-  return (
-    <section
-      className={`px-5 sm:px-10 lg:px-32 mt-16 lg:mt-20 w-auto py-12 lg:py-24 flex flex-col-reverse lg:flex-row items-center justify-between transition-colors duration-300
-    ${theme === "dark" ? "bg-dark text-light" : "bg-light text-dark"}
-  `}
-    >
-      {/* Left Section */}
-      <div
-        data-aos="fade-right"
-        className="flex-1 flex flex-col gap-5 text-center lg:text-left pt-6 md:pt-0">
-        <p className="text-lg opacity-80">👋 Hello there...</p>
-        <h1 className="text-4xl lg:text-6xl font-bold leading-tight">
-          I’m <span className="text-blue">Muhammad Raza</span>
-        </h1>
-        <h2 className="text-2xl lg:text-3xl font-semibold">
-          Frontend Developer <span className="text-blue font-bold">@DigiTrends Pvt Ltd</span>
-        </h2>
-        <p className="text-base lg:text-lg opacity-80 max-w-lg mx-auto lg:mx-0">
-          Passionate about building modern, responsive, and user-friendly web
-          applications. I specialize in <b>React.js</b> and crafting seamless
-          user experiences with clean and efficient code.
-        </p>
-
-        {/* Buttons */}
-        <div className="flex gap-4 justify-center lg:justify-start mt-4">
-          <Link to="projects" smooth={true} duration={500}
-            className="px-6 py-3 rounded-full bg-blue text-light font-semibold shadow-md transition transform hover:scale-105 cursor-pointer"
-          >
-            View Projects
-          </Link>
-          <Link to="contact" smooth={true} duration={500}>
-            <button
-              className={`px-9 py-3 rounded-full font-semibold shadow-md transition transform hover:scale-105 cursor-pointer
-                          ${theme === "dark"
-                  ? "bg-light text-dark"
-                  : "bg-dark text-light"
-                }`}
-            >
-              Hire Me
-            </button>
-          </Link>
+  return <section id="hero" className="hero">
+    <div className="wrap hero-grid">
+      <div className="intro">
+        <p className="label">Frontend Developer</p>
+        <h1>Muhammad Raza<br/><em>Shaikh<span>.</span></em></h1>
+        <p className="lead">I build responsive interfaces, dashboards and reusable React components at <strong>DigiTrends Pvt Ltd.</strong></p>
+        <div className="actions">
+          <a href="#projects" className="btn primary">View my work <ArrowDown /></a>
+          <a href={github} className="btn outline" target="_blank" rel="noreferrer"><FaGithub /> GitHub <ArrowUpRight /></a>
         </div>
       </div>
-
-      {/* Right Section (Image) */}
-      <div
-        data-aos="flip-right"
-        className="flex justify-center lg:justify-end border-2 border-blue rounded-full p-1">
-        <img
-          src={MyPhoto}
-          alt="Raza Shaikh"
-          className="w-48 h-48 sm:w-64 sm:h-64 lg:w-[360px] lg:h-[360px] object-cover rounded-full drop-shadow-2xl"
-        />
+      <div className="portrait">
+        <div className="photo-frame">
+          <img src={portrait} width="1254" height="1254" fetchPriority="high" alt="Muhammad Raza Shaikh" />
+        </div>
+        <span className="location"><MapPin size={17}/> Karachi, Pakistan</span>
+        <svg className="spark" aria-hidden="true" viewBox="0 0 64 64"><path fill="currentColor" d="M32 0Q33 31 64 32Q33 33 32 64Q31 33 0 32Q31 31 32 0"/></svg>
       </div>
-    </section>
-
-  );
+    </div>
+    <div className="wrap stack">
+      <span>Core stack</span>
+      <span><FaReact/>React.js</span><span><SiTypescript/>TypeScript</span>
+      <span><SiRedux/>Redux Toolkit</span><span><RiTailwindCssFill/>Tailwind CSS</span>
+    </div>
+  </section>
 }
